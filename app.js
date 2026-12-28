@@ -149,10 +149,12 @@ function tegn() {
   side.querySelectorAll('textarea').forEach(tilpass);
   side.scrollTop = rull;
 
+  const paaIdag = vis.skjerm === 'dag' && vis.dato === idag();
   const punkt = (tekst, d, paa, fn) => lag('button', { id: 'meny-' + tekst, 'aria-current': paa ? 'page' : null, onclick: fn }, ikon(d), tekst);
   document.getElementById('meny').replaceChildren(
     punkt('Kalender', IKON.kalender, vis.skjerm === 'kalender', () => gaa({ skjerm: 'kalender', maaned: (vis.skjerm === 'dag' ? vis.dato : idag()).slice(0, 7) })),
-    punkt('I dag', IKON.penn, vis.skjerm === 'dag' && vis.dato === idag(), () => apneDag(idag())),
+    // Står du allerede på i dag, bytter knappen mellom Dagen og Skriv.
+    punkt('I dag', IKON.penn, paaIdag, () => apneDag(idag(), paaIdag ? (vis.del === 'dagen' ? 'skriv' : 'dagen') : vis.del)),
     punkt('Til senere', IKON.merke, vis.skjerm === 'senere', () => gaa({ skjerm: 'senere' })),
     punkt('Søk', IKON.sok, vis.skjerm === 'sok', () => gaa({ skjerm: 'sok' })),
     punkt('Mer', IKON.mer, vis.skjerm === 'mer', () => gaa({ skjerm: 'mer' }))
