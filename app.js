@@ -31,6 +31,7 @@ const IKON = {
   venstre: 'M15 5l-7 7 7 7',
   hoyre: 'M9 5l7 7-7 7',
   pluss: 'M12 5v14M5 12h14',
+  flagg: 'M6 21V4M6 5h11l-2.5 4L17 13H6',
   prikker: 'M5 12h.01M12 12h.01M19 12h.01',
   stjerne: 'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z'
 };
@@ -56,7 +57,7 @@ const data = { dager: {}, gjoremal: [], senere: [], sistKopi: null };
 const vis = { skjerm: 'kalender', del: 'dagen', dato: idag(), maaned: idag().slice(0, 7), sok: '', sistIdag: idag() };
 
 const nyId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const hentDag = (dato) => data.dager[dato] || { dato, stjerner: [0, 0, 0], humor: [], energi: '', vaer: '', temp: '', middag: '', beste: '', notat: '', tanker: '' };
+const hentDag = (dato) => data.dager[dato] || { dato, stjerner: [0, 0, 0], humor: [], energi: '', vaer: '', temp: '', middag: '', beste: '', notat: '', tanker: '', merket: false };
 
 function sikre(lofte) {
   return lofte.then(() => true, (e) => {
@@ -180,7 +181,7 @@ function tegnKalender() {
     const niva = snitt(dato);
     const dag = hentDag(dato);
     const klasser = ['dag', niva && 'n' + niva, dato === idag() && 'idag', dato > idag() && 'fremtid', (dag.notat.trim() || dag.tanker.trim()) && 'skrevet'].filter(Boolean).join(' ');
-    return lag('button', { class: klasser, 'aria-label': pen(dato) + (niva ? ', ' + niva + ' av 6 stjerner' : ', ingen stjerner'), onclick: () => apneDag(dato) }, lag('span', {}, String(i + 1)), lag('i'));
+    return lag('button', { class: klasser, 'aria-label': pen(dato) + (niva ? ', ' + niva + ' av 6 stjerner' : ', ingen stjerner') + (dag.merket ? ', merket' : ''), onclick: () => apneDag(dato) }, lag('span', {}, String(i + 1)), lag('i'), dag.merket && lag('b', {}, ikon(IKON.flagg, 12, 2.6)));
   });
   const igjen = gjoremalFor(idag()).filter((g) => !g.gjort).length;
 
@@ -194,7 +195,7 @@ function tegnKalender() {
       Array.from({ length: tomme }, () => lag('span')),
       dager),
     lag('div', { class: 'rad liten' }, '1 stjerne', lag('div', { class: 'skala' }, [1, 2, 3, 4, 5, 6].map((n) => lag('i', { class: 'n' + n }))), '6 stjerner'),
-    lag('p', { class: 'liten' }, 'Prikk betyr at du har skrevet noe den dagen.'),
+    lag('p', { class: 'liten' }, 'Prikk betyr at du har skrevet noe. Flagg betyr at du har merket dagen.'),
     lag('button', { class: 'idagkort rad', onclick: () => apneDag(idag()) },
       lag('span', {}, lag('b', {}, 'I dag, ' + pen(idag())), lag('span', { class: 'dempet' }, igjen ? igjen + ' gjøremål igjen' : 'Ingen gjøremål som venter')),
       ikon(IKON.hoyre, 20, 2))
@@ -209,6 +210,8 @@ function tegnDag() {
       knappPil('venstre', 'Forrige dag', () => gaa({ dato: pluss(vis.dato, -1) })),
       lag('div', { class: 'midt' }, lag('h1', {}, pen(vis.dato)), lag('span', { class: 'liten' }, stor(UKEDAG[tilDato(vis.dato).getDay()]) + avstand)),
       knappPil('hoyre', 'Neste dag', () => gaa({ dato: pluss(vis.dato, 1) }))),
+    lag('button', { id: 'merk', class: 'merk rad', role: 'checkbox', 'aria-checked': String(!!hentDag(vis.dato).merket), onclick: () => { endreDag({ merket: !hentDag(vis.dato).merket }); tegn(); } },
+      ikon(IKON.flagg, 20, 2), lag('span', {}, hentDag(vis.dato).merket ? 'Dagen er merket' : 'Merk dagen'), lag('i', {}, ikon('M5 12.5l4.5 4.5L19 7.5', 16, 3))),
     lag('div', { class: 'deler' }, del('dagen', 'Dagen'), del('skriv', 'Skriv')),
     ...(vis.del === 'dagen' ? tegnDagen() : tegnSkriv())
   ];
@@ -299,7 +302,18 @@ function tegnSok() {
   liste.style.cssText = 'display:flex;flex-direction:column;gap:12px';
   const finn = () => {
     const ord = vis.sok.trim().toLowerCase();
-    if (!ord) return liste.replaceChildren(lag('p', { class: 'dempet' }, 'Søker i notater, tanker, gjøremål, middag, beste øyeblikk og til senere.'));
+    if (!ord) {
+      // Tomt søkefelt: vis dagene du har merket, nyeste først.
+      const merkede = Object.values(data.dager).filter((d) => d.merket).sort((a, b) => b.dato.localeCompare(a.dato));
+      return liste.replaceChildren(
+        lag('h2', {}, 'Merkede dager'),
+        ...(merkede.length
+          ? merkede.map((d) => {
+              const tekst = d.beste.trim() || d.notat.trim() || d.tanker.trim();
+              return lag('button', { class: 'treff', onclick: () => apneDag(d.dato, d.beste.trim() ? 'dagen' : 'skriv') }, lag('span', { class: 'liten' }, pen(d.dato)), tekst ? tekst.slice(0, 180) + (tekst.length > 180 ? ' …' : '') : 'Ingen tekst denne dagen');
+            })
+          : [lag('p', { class: 'dempet' }, 'Du har ikke merket noen dager ennå. Åpne en dag og trykk «Merk dagen».')]));
+    }
     const alle = [];
     for (const d of Object.values(data.dager)) {
       for (const [felt, navn, del] of [['notat', 'Notater', 'skriv'], ['tanker', 'Tanker', 'skriv'], ['beste', 'Beste øyeblikk', 'dagen'], ['middag', 'Middag', 'dagen']]) {
@@ -435,7 +449,7 @@ function lesKopi(tekst) {
         dato: d.dato,
         stjerner: [0, 1, 2].map((i) => { const n = d.stjerner && d.stjerner[i]; return Number.isInteger(n) && n >= 0 && n <= 6 ? n : 0; }),
         humor: Array.isArray(d.humor) ? d.humor.filter((h) => typeof h === 'string') : [],
-        energi: s(d.energi), vaer: s(d.vaer), temp: s(d.temp), middag: s(d.middag), beste: s(d.beste), notat: s(d.notat), tanker: s(d.tanker)
+        energi: s(d.energi), vaer: s(d.vaer), temp: s(d.temp), middag: s(d.middag), beste: s(d.beste), notat: s(d.notat), tanker: s(d.tanker), merket: d.merket === true
       };
     }),
     gjoremal: k.gjoremal.map((g) => {

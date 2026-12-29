@@ -10,6 +10,7 @@
   --aksent: #9accba;
   --paa-aksent: #14201d;
   --stjerne: #e9b44c;
+  --merke: #f2a48c;
 
   --notater: #2a4260;
   --gjoremal: #2a4c40;
@@ -97,6 +98,16 @@ label.over input { font-weight: 400; }
 .idagkort { padding: 16px; border: 1px solid var(--strek); border-radius: 14px; background: var(--kort); text-align: left; color: var(--aksent); }
 .idagkort b, .idagkort .dempet { display: block; font-weight: 600; color: var(--tekst); }
 .idagkort .dempet { font-weight: 400; font-size: 14px; color: var(--dempet); }
+
+/* Flagget på merkede dager */
+.dag { position: relative; }
+.dag b { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--merke); color: #2a1510; border: 2px solid var(--bunn); }
+.merk { height: 46px; padding: 0 14px; border-radius: 14px; background: var(--kort); font-weight: 500; text-align: left; color: #c3c7c8; }
+.merk span { flex: 1; }
+.merk i { width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--kant); border-radius: 7px; color: transparent; }
+.merk[aria-checked=true] { color: var(--merke); }
+.merk[aria-checked=true] i { background: var(--merke); border-color: var(--merke); color: #2a1510; }
+.treffliste h2 { font: 600 21px/1.35 var(--serif); }
 
 /* Dagen */
 .deler { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--kort); }
