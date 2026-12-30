@@ -36,6 +36,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; touch-action:
 h1, h2, p { margin: 0; }
 h1 { font: 600 32px/1.2 var(--serif); }
 svg { display: block; }
+[hidden] { display: none !important; }
 
 #app { height: 100vh; height: 100dvh; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; }
 #side {
@@ -56,6 +57,19 @@ svg { display: block; }
   font-size: 12px; font-weight: 500; color: var(--dempet);
 }
 #meny button[aria-current] { color: var(--aksent); }
+
+/* Låseskjermen */
+#laas { display: none; }
+.dekket #app, .dekket #ark, .dekket #beskjed { visibility: hidden; }
+.dekket #ark::backdrop { background: var(--bunn); }
+.dekket #laas {
+  position: fixed; inset: 0; z-index: 10; padding: 24px; background: var(--bunn); color: var(--aksent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+#laas h1 { font-size: 28px; color: var(--tekst); margin-bottom: 8px; }
+#laas > .hoved, #laas form { width: 100%; max-width: 320px; }
+#laas form { color: var(--tekst); }
+#laasfeil { min-height: 24px; color: var(--merke); text-align: center; }
 
 /* Felles */
 .kort { padding: 14px 16px 16px; border-radius: 14px; background: var(--kort); display: flex; flex-direction: column; gap: 10px; }

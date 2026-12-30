@@ -53,7 +53,7 @@ const pen = (t) => {
 
 /* ---------- Data i minnet. Alt som endres lagres med en gang ---------- */
 
-const data = { dager: {}, gjoremal: [], senere: [], sistKopi: null };
+const data = { dager: {}, gjoremal: [], senere: [], sistKopi: null, laas: null };
 const vis = { skjerm: 'kalender', del: 'dagen', dato: idag(), maaned: idag().slice(0, 7), sok: '', sistIdag: idag() };
 
 const nyId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -347,6 +347,7 @@ function tegnMer() {
   const velger = lag('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) hentKopi(f); } });
   return [
     lag('h1', {}, 'Mer'),
+    Laas.tegnKort(),
     lag('div', { class: 'kort' },
       lag('b', {}, 'Sikkerhetskopi'),
       lag('p', { class: 'dempet' }, 'Dagboka ligger bare på denne telefonen. Sletter du appen eller mister telefonen, er kopien det eneste du har. Legg den gjerne i iCloud.'),
@@ -498,7 +499,8 @@ document.addEventListener('visibilitychange', () => {
     brukData(alt);
     const kopi = alt.info.find((i) => i.id === 'sistKopi');
     data.sistKopi = kopi ? kopi.verdi : null;
-    tegn();
+    data.laas = alt.info.find((i) => i.id === 'laas') || null;
+    Laas.start(tegn);
   } catch (e) {
     console.error(e);
     document.getElementById('side').replaceChildren(lag('h1', {}, 'Får ikke åpnet dagboka'), lag('p', {}, 'Lukk appen helt og åpne den igjen. Bruker du privat nettleservindu, må du åpne den i et vanlig vindu.'));

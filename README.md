@@ -31,6 +31,7 @@ Kopien er ikke låst med passord. Ikke legg den i dette repositoryet, for det er
 | `style.css` | Farger og utseende. Fargene ligger øverst |
 | `app.js` | Skjermene og alt som skjer når du trykker. Sinnsstemninger og vær ligger øverst |
 | `db.js` | Databasen på telefonen |
+| `laas.js` | Låsen med Face ID og kode |
 | `sw.js` | Gjør at appen virker uten nett |
 | `manifest.webmanifest` | Navn og ikon på Hjem-skjermen |
 

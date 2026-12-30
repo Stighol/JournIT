@@ -4,7 +4,7 @@
 //                                vaer, temp, middag, beste, notat, tanker }
 //   gjoremal én rad per gjøremål: { id, tekst, fra, opprinnelig, folg, gjort }
 //   senere   felles liste:     { id, tekst, lagtTil }
-//   info     småting:          { id: 'sistKopi', verdi: '2026-12-28' }
+//   info     småting:          { id: 'sistKopi', verdi: '2026-12-28' } og { id: 'laas', … }
 
 const Db = (() => {
   const LAGRE = { dager: 'dato', gjoremal: 'id', senere: 'id', info: 'id' };
