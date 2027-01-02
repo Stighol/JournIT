@@ -81,6 +81,13 @@ svg { display: block; }
 #topp { flex-shrink: 0; padding: calc(16px + env(safe-area-inset-top)) 16px 14px; background: var(--topp); border-bottom: 1px solid var(--toppstrek); }
 #side > * { flex-shrink: 0; }
 
+/* iPhone farger stripa med klokka etter bakgrunnen på body. Den skal være lik toppen. */
+@media (max-width: 560px) {
+  body { background: var(--topp); }
+  body.dekket { background: var(--bunn); }
+  #app { background: var(--bunn); }
+}
+
 /* Bunnmenyen */
 #meny {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
