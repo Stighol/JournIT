@@ -4,7 +4,7 @@
 
 const CACHE = 'journit-v1';
 const FILER = [
-  './', 'index.html', 'style.css', 'db.js', 'laas.js', 'app.js',
+  './', 'index.html', 'style.css', 'tema.js', 'db.js', 'laas.js', 'app.js',
   'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'
 ];
 

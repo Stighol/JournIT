@@ -1,62 +1,97 @@
-/* Fargene samlet på ett sted, så det er lett å endre dem. */
+/* De to temaene. Navnene er de samme i begge, så resten av fila er felles.
+   Fargene kommer fra mørkt-tema og lyst-tema. */
 :root {
-  --bunn: #17191b;
-  --kort: #202326;
-  --knapp: #2b3033;
-  --strek: #32373b;
-  --kant: #5b6469;
-  --tekst: #ecebe6;
-  --dempet: #a6abad;
-  --aksent: #9accba;
-  --paa-aksent: #14201d;
-  --stjerne: #e9b44c;
-  --merke: #f2a48c;
-
-  --notater: #2a4260;
-  --gjoremal: #2a4c40;
-  --tanker: #574a2a;
-  --senere: #5f3d2b;
-
-  --serif: ui-serif, "Source Serif 4", Georgia, serif;
   color-scheme: dark;
+  --skrift: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --tittel: 28px; --tung: 600; --hjorne: 12px;
+
+  --bunn: #17212b; --tekst: #edf0ee; --dempet: #c3cdd3; --hjelp: #93a2ad; --strek: #40515f;
+  --aksent: #efb562; --paa-aksent: #1b1a14; --fare: #ff9d8a; --tom: #93a2ad;
+  --topp: #17212b; --toppstrek: #31404d; --pil: #2a3946;
+  --meny: #0f171e; --menykant: #0f171e; --menytekst: #c3cdd3; --menyvalgt: #efb562;
+  --kort: #2a3946; --bolk: #2a3946; --bolkkant: #2a3946; --knapp: #17212b;
+  --felt: #0f171e; --feltkant: #60717f; --knappkant: #60717f; --knapptekst: #edf0ee;
+  --fane: #0f171e; --fane-valgt: #2a3946; --paa-fane: #edf0ee;
+  --valgt: rgba(239, 181, 98, .16); --valgtkant: #efb562; --paa-valgt: #edf0ee;
+  --ark: #2a3946; --arkflate: #17212b; --slor: rgba(8, 12, 16, .66); --bryter: #b5802f;
+  --paa-beskjed: #17212b; --beskjedlenke: #1d5a48;
+  --stjerne: #efb562; --idag: #efb562; --merke: #ff9db0; --paa-merke: #2a1510;
+
+  /* Kalenderen, fra 1 til 6 stjerner */
+  --n1: #2a3946; --n2: #2f4d57; --n3: #376468; --n4: #40777a; --n5: #6aa796; --n6: #9fd3c0;
+  --paa-lav: #ffffff; --paa-hoy: #0f171e;
+
+  /* Overskriftene på Skriv */
+  --notater: #2c5078; --gjoremal: #2c5a4b; --tanker: #62522b; --senere: #6b4230;
+
+  /* Sinnsstemning: grønn, blå, gul og rød gruppe */
+  --h1: #9fd3c0; --h2: #a5cbf0; --h3: #efcd88; --h4: #ffb0a2; --paa-humor: #17212b;
+  --h1-ring: #55887a; --h2-ring: #587fa6; --h3-ring: #8f7743; --h4-ring: #9c6259;
+}
+:root[data-tema=lys] {
+  color-scheme: light;
+  --skrift: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tittel: 34px; --tung: 700; --hjorne: 8px;
+
+  --bunn: #f7f7f2; --tekst: #22302a; --dempet: #55635c; --hjelp: #5f6d66; --strek: #d9ddd3;
+  --aksent: #3f6350; --paa-aksent: #ffffff; --fare: #8a2f22; --tom: #6f7f76;
+  --topp: #d5e0df; --toppstrek: #d5e0df; --pil: transparent;
+  --meny: #ffffff; --menykant: #c3cbc0; --menytekst: #5b6861; --menyvalgt: #2f4e3e;
+  --kort: #e6ebe2; --bolk: #ffffff; --bolkkant: #d9ddd3; --knapp: #ffffff;
+  --felt: #ffffff; --feltkant: #6f7f76; --knappkant: #3f6350; --knapptekst: #3f6350;
+  --fane: #e6ebe2; --fane-valgt: #3f6350; --paa-fane: #ffffff;
+  --valgt: #3f6350; --valgtkant: #3f6350; --paa-valgt: #ffffff;
+  --ark: #f7f7f2; --arkflate: #e6ebe2; --slor: rgba(34, 48, 42, .55); --bryter: #3f6350;
+  --paa-beskjed: #ffffff; --beskjedlenke: #cfe3d4;
+  --stjerne: #a86a12; --idag: #3f6350; --merke: #93483a; --paa-merke: #ffffff;
+
+  --n1: #e6ebe2; --n2: #d3dfd0; --n3: #b3c9b4; --n4: #8fb097; --n5: #557a66; --n6: #3f6350;
+  --paa-lav: #22302a; --paa-hoy: #ffffff;
+
+  --notater: #cfdfec; --gjoremal: #cde0d0; --tanker: #eee0b8; --senere: #efd2c2;
+
+  --h1: #2f5a45; --h2: #2b5580; --h3: #6f5210; --h4: #8a2f22; --paa-humor: #ffffff;
+  --h1-ring: #8fb09b; --h2-ring: #93afcc; --h3-ring: #c4ab6c; --h4-ring: #cf9d93;
 }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--bunn); color: var(--tekst);
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 16px/1.45 var(--skrift);
   -webkit-text-size-adjust: 100%;
   overflow: hidden; overscroll-behavior: none;
 }
 button, input, textarea { font: inherit; color: inherit; }
 button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--aksent); outline-offset: 2px; }
-::placeholder { color: #8f9698; opacity: 1; }
+::placeholder { color: var(--hjelp); opacity: 1; }
 h1, h2, p { margin: 0; }
-h1 { font: 600 32px/1.2 var(--serif); }
+h1 { font-size: var(--tittel); line-height: 1.15; font-weight: var(--tung); letter-spacing: -.02em; }
 svg { display: block; }
 [hidden] { display: none !important; }
 
 #app { height: 100vh; height: 100dvh; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; }
 #side {
   flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: calc(20px + env(safe-area-inset-top)) 16px 24px;
+  padding: 16px 16px 24px;
   display: flex; flex-direction: column; gap: 12px;
 }
+/* Toppen står stille, resten ruller */
+#topp { flex-shrink: 0; padding: calc(16px + env(safe-area-inset-top)) 16px 14px; background: var(--topp); border-bottom: 1px solid var(--toppstrek); }
 #side > * { flex-shrink: 0; }
 
 /* Bunnmenyen */
 #meny {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 6px 6px max(10px, env(safe-area-inset-bottom));
-  background: #1d2022; border-top: 1px solid var(--strek);
+  background: var(--meny); border-top: 1px solid var(--menykant);
 }
 #meny button {
   height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-size: 12px; font-weight: 500; color: var(--dempet);
+  font-size: 12px; font-weight: 500; color: var(--menytekst);
 }
-#meny button[aria-current] { color: var(--aksent); }
+#meny button[aria-current] { color: var(--menyvalgt); font-weight: 700; }
 
 /* Låseskjermen */
 #laas { display: none; }
@@ -69,86 +104,86 @@ svg { display: block; }
 #laas h1 { font-size: 28px; color: var(--tekst); margin-bottom: 8px; }
 #laas > .hoved, #laas form { width: 100%; max-width: 320px; }
 #laas form { color: var(--tekst); }
-#laasfeil { min-height: 24px; color: var(--merke); text-align: center; }
+#laasfeil { min-height: 24px; color: var(--fare); text-align: center; }
 
 /* Felles */
-.kort { padding: 14px 16px 16px; border-radius: 14px; background: var(--kort); display: flex; flex-direction: column; gap: 10px; }
+.kort { padding: 14px 16px 16px; border-radius: 12px; background: var(--kort); display: flex; flex-direction: column; gap: 10px; }
 .rad { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .etikett { font-weight: 500; }
 .liten { font-size: 13px; color: var(--dempet); }
 .dempet { color: var(--dempet); }
 .midt { text-align: center; }
-.midt h1 { font-size: 26px; line-height: 1.15; }
-.ikonknapp { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; color: #c3c7c8; }
-.pil { background: var(--kort); color: var(--tekst); }
+.midt h1 { font-size: 24px; }
+.ikonknapp { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: var(--hjorne); color: var(--dempet); }
+.pil { background: var(--pil); color: var(--aksent); }
 .felt {
   width: 100%; height: 46px; padding: 0 12px;
-  border: 1px solid #454c51; border-radius: 10px; background: var(--bunn);
+  border: 1px solid var(--feltkant); border-radius: var(--hjorne); background: var(--felt);
 }
 label.over { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
 label.over input { font-weight: 400; }
-.hoved, .bi, .fare { height: 48px; border-radius: 12px; font-weight: 600; }
+.hoved, .bi, .fare { height: 48px; border-radius: var(--hjorne); font-weight: 600; }
 .hoved { background: var(--aksent); color: var(--paa-aksent); }
-.bi { border: 1px solid var(--kant); }
-.fare { background: #5a2f30; color: #ffe3df; }
+.bi { border: 1px solid var(--knappkant); color: var(--knapptekst); }
+.fare { border: 1px solid var(--fare); color: var(--fare); }
 
 /* Kalender */
 .maaned { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .maaned .liten { text-align: center; }
 .dag {
-  height: 50px; border-radius: 10px; border: 1px solid var(--strek); font-weight: 500;
+  height: 50px; border-radius: 8px; border: 1px solid var(--strek); font-weight: 500;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
 }
-.dag.fremtid { color: #8f9698; }
+.dag.fremtid { color: var(--hjelp); }
 .dag i { width: 5px; height: 5px; border-radius: 50%; }
 .dag.skrevet i { background: currentColor; }
-.n1 { background: #2b3338; } .n2 { background: #2f454a; } .n3 { background: #33595a; } .n4 { background: #3c706b; }
-.n5 { background: #6aa394; } .n6 { background: #a5d6c4; }
-.dag.n1, .dag.n2, .dag.n3, .dag.n4 { border-color: transparent; color: #fff; }
-.dag.n5, .dag.n6 { border-color: transparent; color: #101a18; }
-.dag.idag { border: 2px solid var(--stjerne); }
+.n1 { background: var(--n1); } .n2 { background: var(--n2); } .n3 { background: var(--n3); }
+.n4 { background: var(--n4); } .n5 { background: var(--n5); } .n6 { background: var(--n6); }
+.dag.n1, .dag.n2, .dag.n3, .dag.n4 { border-color: transparent; color: var(--paa-lav); }
+.dag.n5, .dag.n6 { border-color: transparent; color: var(--paa-hoy); }
+.dag.idag { border: 2px solid var(--idag); }
 .skala { display: flex; gap: 4px; }
 .skala i { width: 28px; height: 12px; border-radius: 4px; }
-.idagkort { padding: 16px; border: 1px solid var(--strek); border-radius: 14px; background: var(--kort); text-align: left; color: var(--aksent); }
+.idagkort { padding: 16px; border: 1px solid var(--bolkkant); border-radius: 12px; background: var(--bolk); text-align: left; color: var(--aksent); }
 .idagkort b, .idagkort .dempet { display: block; font-weight: 600; color: var(--tekst); }
 .idagkort .dempet { font-weight: 400; font-size: 14px; color: var(--dempet); }
 
 /* Flagget på merkede dager */
 .dag { position: relative; }
-.dag b { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--merke); color: #2a1510; border: 2px solid var(--bunn); }
-.merk { height: 46px; padding: 0 14px; border-radius: 14px; background: var(--kort); font-weight: 500; text-align: left; color: #c3c7c8; }
+.dag b { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--merke); color: var(--paa-merke); border: 2px solid var(--bunn); }
+.merk { height: 46px; padding: 0 14px; border-radius: 12px; background: var(--kort); font-weight: 500; text-align: left; color: var(--dempet); }
 .merk span { flex: 1; }
-.merk i { width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--kant); border-radius: 7px; color: transparent; }
+.merk i { width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--feltkant); border-radius: 7px; color: transparent; }
 .merk[aria-checked=true] { color: var(--merke); }
-.merk[aria-checked=true] i { background: var(--merke); border-color: var(--merke); color: #2a1510; }
-.treffliste h2 { font: 600 21px/1.35 var(--serif); }
+.merk[aria-checked=true] i { background: var(--merke); border-color: var(--merke); color: var(--paa-merke); }
+.treffliste h2 { font-size: 19px; font-weight: var(--tung); }
 
 /* Dagen */
-.deler { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--kort); }
-.deler button { height: 44px; border-radius: 10px; font-weight: 600; color: #b9bebf; }
-.deler button[aria-pressed=true] { background: #3a4145; color: #fff; }
+.deler { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--fane); }
+.deler button { height: 44px; border-radius: 8px; font-weight: 600; color: var(--dempet); }
+.deler button[aria-pressed=true] { background: var(--fane-valgt); color: var(--paa-fane); }
 .stjernekort { gap: 0; padding: 10px 8px 10px 16px; }
 .stjernerad { height: 48px; }
 .stjernerad div { display: flex; }
-.stjernerad button { width: clamp(30px, 9.9vw, 42px); height: 44px; display: grid; place-items: center; color: #737b7f; }
+.stjernerad button { width: clamp(30px, 9.9vw, 42px); height: 44px; display: grid; place-items: center; color: var(--tom); }
 .stjernerad button.paa { color: var(--stjerne); }
 .stjernerad button.paa path { fill: currentColor; }
 .humor { display: flex; flex-wrap: wrap; gap: 8px; }
-.humor button { height: 44px; padding: 0 13px; border-radius: 22px; border: 1.5px solid var(--mork); color: var(--lys); font-size: 15px; font-weight: 500; }
-.humor button[aria-pressed=true] { background: var(--lys); border-color: var(--lys); color: var(--bunn); }
-.gronn { --mork: #2f5a4b; --lys: #8fd0b5; } .blaa { --mork: #2f4d70; --lys: #9cc4ee; }
-.gul { --mork: #64522a; --lys: #e6c57c; } .rod { --mork: #6b3636; --lys: #f0a8a0; }
+.humor button { height: 44px; padding: 0 13px; border-radius: 22px; border: 1.5px solid var(--ring); color: var(--lys); font-size: 15px; font-weight: 500; }
+.humor button[aria-pressed=true] { background: var(--lys); border-color: var(--lys); color: var(--paa-humor); }
+.gronn { --ring: var(--h1-ring); --lys: var(--h1); } .blaa { --ring: var(--h2-ring); --lys: var(--h2); }
+.gul { --ring: var(--h3-ring); --lys: var(--h3); } .rod { --ring: var(--h4-ring); --lys: var(--h4); }
 .fem { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-.fem button, .grader { border-radius: 10px; background: var(--knapp); color: #d5d8d8; font-size: 12px; font-weight: 500; }
+.fem button, .grader { border-radius: 8px; border: 1.5px solid transparent; background: var(--knapp); color: var(--tekst); font-size: 12px; font-weight: 500; }
 .fem button { height: 44px; }
-.fem button[aria-pressed=true] { background: var(--aksent); color: var(--paa-aksent); }
+.fem button[aria-pressed=true] { background: var(--valgt); border-color: var(--valgtkant); color: var(--paa-valgt); font-weight: 600; }
 .fem.vaer button, .grader { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.grader { background: none; border: 1px solid #454c51; gap: 2px !important; }
+.grader { background: none; border: 1px solid var(--feltkant); gap: 2px !important; }
 .grader input { width: 90%; height: 28px; padding: 0; border: 0; background: none; font-size: 19px; font-weight: 600; text-align: center; }
 
 /* Skriv */
-.bolk { border-radius: 14px; background: var(--kort); overflow: hidden; }
-.bolk h2 { padding: 9px 16px; font: 600 21px/1.35 var(--serif); }
+.bolk { border: 1px solid var(--bolkkant); border-radius: 12px; background: var(--bolk); overflow: hidden; }
+.bolk h2 { padding: 9px 16px; font-size: 19px; font-weight: var(--tung); }
 .bolk textarea { display: block; width: 100%; min-height: 110px; padding: 12px 16px; border: 0; background: none; resize: none; overflow: hidden; }
 .bolk textarea:focus-visible, .ny input:focus-visible { outline-offset: -2px; border-radius: 6px; }
 .linje { display: flex; align-items: center; min-height: 56px; padding: 0 4px 0 16px; border-bottom: 1px solid var(--strek); }
@@ -156,12 +191,12 @@ label.over input { font-weight: 400; }
 .linje > label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .linje label > span { min-width: 0; }
 .linje .liten { display: block; }
-.linje input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: #86b8a6; }
+.linje input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--aksent); }
 .gjort .tekst { text-decoration: line-through; color: var(--dempet); }
 .ny { display: flex; padding: 6px 4px 6px 16px; }
 .ny input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: none; }
 
-.treff { padding: 12px 16px; border-radius: 14px; background: var(--kort); text-align: left; overflow-wrap: anywhere; }
+.treff { padding: 12px 16px; border: 1px solid var(--bolkkant); border-radius: 12px; background: var(--bolk); text-align: left; overflow-wrap: anywhere; }
 .treff .liten { display: block; }
 
 /* Beskjed nederst, og arket bak "…" */
@@ -169,30 +204,31 @@ label.over input { font-weight: 400; }
   position: fixed; left: 50%; transform: translateX(-50%); width: min(528px, calc(100% - 32px));
   bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 5;
   min-height: 48px; padding: 4px 6px 4px 16px; border-radius: 12px;
-  background: var(--tekst); color: var(--bunn); font-size: 15px;
+  background: var(--tekst); color: var(--paa-beskjed); font-size: 15px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 #beskjed:empty { display: none; }
-#beskjed button { height: 44px; padding: 0 12px; color: #1d5a48; font-weight: 600; }
+#beskjed button { height: 44px; padding: 0 12px; color: var(--beskjedlenke); font-weight: 600; }
 dialog {
   width: 100%; max-width: 560px; max-height: 92dvh; margin: auto auto 0; overflow-y: auto;
   padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
-  border: 0; border-radius: 20px 20px 0 0; background: #262a2d; color: var(--tekst);
+  border: 0; border-radius: 20px 20px 0 0; background: var(--ark); color: var(--tekst);
 }
-dialog::backdrop { background: rgba(8, 9, 10, .62); }
+dialog::backdrop { background: var(--slor); }
 .arkinnhold { display: flex; flex-direction: column; gap: 14px; }
 .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .to { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tre button { height: 46px; border-radius: 10px; font-size: 15px; font-weight: 500; }
+.tre button { height: 46px; font-size: 15px; font-weight: 500; }
 .datovalg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .datovalg input { min-width: 0; -webkit-appearance: none; appearance: none; }
 .datovalg button { height: 46px; padding: 0 18px; }
-.bryter { min-height: 60px; padding: 8px 12px; border-radius: 12px; background: var(--strek); text-align: left; }
+.bryter { min-height: 60px; padding: 8px 12px; border-radius: var(--hjorne); background: var(--arkflate); text-align: left; }
+.kort .bryter { min-height: 48px; padding: 0; background: none; }
 .bryter b { display: block; font-weight: 600; }
-.bryter small { font-size: 14px; color: #c3c7c8; }
-.bryter i { flex-shrink: 0; width: 50px; height: 30px; padding: 3px; border-radius: 15px; background: #6b7377; }
+.bryter small { font-size: 14px; color: var(--dempet); }
+.bryter i { flex-shrink: 0; width: 50px; height: 30px; padding: 3px; border-radius: 15px; background: var(--tom); }
 .bryter i::after { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
-.bryter[aria-checked=true] i { background: #4f9a82; }
+.bryter[aria-checked=true] i { background: var(--bryter); }
 .bryter[aria-checked=true] i::after { transform: translateX(20px); }
 @media (prefers-reduced-motion: reduce) { .bryter i::after { transition: none; } }
 @media (max-width: 350px) { .fem button { font-size: 10px; } }

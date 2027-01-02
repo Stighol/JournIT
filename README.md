@@ -28,7 +28,8 @@ Kopien er ikke låst med passord. Ikke legg den i dette repositoryet, for det er
 | Fil | Hva den gjør |
 | --- | --- |
 | `index.html` | Rammen rundt appen |
-| `style.css` | Farger og utseende. Fargene ligger øverst |
+| `style.css` | Farger og utseende. Det mørke og det lyse temaet ligger øverst |
+| `tema.js` | Bytter mellom lyst og mørkt tema |
 | `app.js` | Skjermene og alt som skjer når du trykker. Sinnsstemninger og vær ligger øverst |
 | `db.js` | Databasen på telefonen |
 | `laas.js` | Låsen med Face ID og kode |

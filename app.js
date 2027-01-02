@@ -146,7 +146,9 @@ function tegn() {
   const rull = side.scrollTop;
   const fokus = document.activeElement && document.activeElement.id;
   const skjermer = { kalender: tegnKalender, dag: tegnDag, senere: tegnSenere, sok: tegnSok, mer: tegnMer };
-  side.replaceChildren(...skjermer[vis.skjerm]());
+  const [topp, ...resten] = skjermer[vis.skjerm]();    // det første elementet står stille øverst
+  document.getElementById('topp').replaceChildren(topp);
+  side.replaceChildren(...resten);
   side.querySelectorAll('textarea').forEach(tilpass);
   side.scrollTop = rull;
 
@@ -347,6 +349,9 @@ function tegnMer() {
   const velger = lag('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) hentKopi(f); } });
   return [
     lag('h1', {}, 'Mer'),
+    lag('div', { class: 'kort' },
+      lag('button', { id: 'tema', class: 'bryter rad', role: 'switch', 'aria-checked': String(Tema.erLyst()), onclick: () => { Tema.bytt(); tegn(); } },
+        lag('span', {}, lag('b', {}, 'Lyst tema'), lag('small', {}, Tema.erLyst() ? 'Skru av for mørkt tema' : 'Mørkt tema er på nå')), lag('i'))),
     Laas.tegnKort(),
     lag('div', { class: 'kort' },
       lag('b', {}, 'Sikkerhetskopi'),
